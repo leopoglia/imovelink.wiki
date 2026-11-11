@@ -1,1 +1,45 @@
-Welcome to the imovelink wiki!
+# Imovelink
+
+Gestão de imóveis, busca em linguagem natural e vitrine pública para imobiliárias, em uma única aplicação Next.js 15 com PostgreSQL.
+
+O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as APIs são Route Handlers, os serviços concentram as regras de negócio e os repositórios concentram leitura e gravação.
+
+## Documentação
+
+| Página | Conteúdo |
+| --- | --- |
+| [Arquitetura e requisitos](Arquitetura-e-requisitos) | Escopo funcional (RF01–RF08), diagrama de componentes, modelo lógico e decisões |
+| [Autenticação e autorização](Autenticacao-e-autorizacao) | Senhas, sessões, papéis, rotas protegidas e primeiro acesso |
+| [Busca inteligente](Busca-inteligente) | Interpretação da consulta, integração com Google Gemini e modo local por regras |
+| [PostgreSQL](PostgreSQL) | Conexão, certificado TLS, migrations e importação de dados |
+
+## Stack
+
+- **Next.js 15** (App Router, SSR e Route Handlers) e **React 19**
+- **TypeScript** em modo estrito
+- **PostgreSQL** acessado por consultas parametrizadas, sem ORM
+- **Zod** para validação nas bordas, **TanStack Query** para consultas e mutações, **Zustand** para estado de interface
+- **Vitest** e **Testing Library** para os testes
+- **GitHub Actions** executando typecheck, testes e build
+
+## Como executar
+
+```bash
+npm install
+cp .env.example .env.local   # preencha DATABASE_URL
+npm run db:migrate
+npm run db:import
+npm run dev
+```
+
+A aplicação sobe em `http://localhost:3000` e a vitrine pública fica em `/vitrine/[slug]`.
+
+Para definir a senha de uma conta, use `npm run auth:set-password` em um terminal interativo — não existe senha padrão. Os detalhes estão em [Autenticação e autorização](Autenticacao-e-autorizacao).
+
+## Verificar
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
