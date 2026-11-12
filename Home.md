@@ -1,6 +1,6 @@
 # Imovelink
 
-Gestão de imóveis, busca em linguagem natural e vitrine pública para imobiliárias, em uma única aplicação Next.js 15 com PostgreSQL.
+Gestão de imóveis, busca em linguagem natural, vitrine pública e agregação de anúncios de outros sites, em uma única aplicação Next.js 15 com PostgreSQL.
 
 O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as APIs são Route Handlers, os serviços concentram as regras de negócio e os repositórios concentram leitura e gravação.
 
@@ -8,9 +8,10 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 
 | Página | Conteúdo |
 | --- | --- |
-| [Arquitetura e requisitos](Arquitetura-e-requisitos) | Escopo funcional (RF01–RF08), diagrama de componentes, modelo lógico e decisões |
+| [Arquitetura e requisitos](Arquitetura-e-requisitos) | Escopo funcional (RF01–RF09), diagrama de componentes, modelo lógico e decisões |
 | [Autenticação e autorização](Autenticacao-e-autorizacao) | Senhas, sessões, papéis, rotas protegidas e primeiro acesso |
 | [Busca inteligente](Busca-inteligente) | Interpretação da consulta, integração com Google Gemini e modo local por regras |
+| [Agregação de anúncios](Agregacao-de-anuncios) | Como o crawler descobre, coleta e exibe anúncios de outros sites |
 | [PostgreSQL](PostgreSQL) | Conexão, certificado TLS, migrations e importação de dados |
 
 ## Stack

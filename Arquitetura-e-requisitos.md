@@ -14,6 +14,9 @@ Este documento descreve o código em uso. O escopo formal da RFC do portfólio d
 | RF06 | Receber um contato pela vitrine            | `POST /api/leads`, persistência do contato e sugestão de imóveis             |
 | RF07 | Atualizar perfil e dados da imobiliária    | `/configuracoes` e `/api/settings`                                           |
 | RF08 | Entrar e retornar a acessos recentes       | `/login` e `/api/auth`, com senha e sessões revogáveis no PostgreSQL          |
+| RF09 | Agregar anúncios de outros sites           | Página `/crawler` e `/api/crawler`; descoberta assistida por IA, coleta determinística e exibição junto aos imóveis próprios |
+
+O RF09 indexa apenas dados factuais e o endereço do anúncio na origem: nada de conteúdo é copiado, e os anúncios externos ficam em tabelas separadas das do portfólio próprio. Detalhes em [Agregação de anúncios](Agregacao-de-anuncios).
 
 Kanban, gestão de etapas de Leads, assinatura e cobrança não fazem parte do código ativo. O Supabase pode hospedar o PostgreSQL; seus serviços de autenticação e APIs automáticas não são usados.
 
@@ -30,7 +33,8 @@ flowchart LR
     Servicos --> Repositorios[Repositórios]
     Repositorios --> PostgreSQL[(PostgreSQL: DATABASE_URL)]
     Repositorios --> JSON[(JSON: somente modo local)]
-    Servicos --> Gemini[Google Gemini: interpretação opcional]
+    Servicos --> Gemini[Google Gemini: interpretação e descoberta de extração]
+    Servicos --> Externos[Sites de terceiros: robots.txt e listagens]
 ```
 
 O frontend e o backend pertencem à mesma aplicação Next.js. Serviços concentram as regras; repositórios concentram leitura e gravação. O estado de interface usa React e Zustand, enquanto consultas e mutações utilizam TanStack Query onde necessário.
@@ -44,6 +48,8 @@ erDiagram
     USER ||--o{ PROPERTY : responsavel
     PROPERTY ||--o{ PROPERTY_AUDIT_LOG : registra
     USER ||--o{ PROPERTY_AUDIT_LOG : executa
+    TENANT ||--o{ EXTERNAL_SOURCE : cadastra
+    EXTERNAL_SOURCE ||--o{ EXTERNAL_LISTING : indexa
     TENANT ||--o{ LEAD : recebe
     USER ||--o{ LEAD : responsavel
 ```
@@ -56,6 +62,7 @@ Os tipos estão em `src/types/domain.ts`. A migration `001_initial.sql` define a
 2. **Busca:** uma descrição é enviada à API; a entrada é validada, a intenção é interpretada e o catálogo da imobiliária é filtrado. Os resultados permitem consultar detalhes e copiar as informações. O modo de interpretação é informado na tela.
 3. **Vitrine e contato:** o visitante descreve seu interesse e informa contato; a API registra o lead, aplica uma pontuação heurística e retorna imóveis do catálogo. Não há painel de acompanhamento desse contato nesta versão.
 4. **Configurações:** o usuário consulta e atualiza seu perfil; gestores também atualizam dados da imobiliária. O estado da interface é sincronizado após a gravação.
+5. **Agregação:** o gestor informa a URL de uma listagem; o sistema confere o `robots.txt`, infere com IA como ler a página, comprova o resultado contra o próprio HTML e pede confirmação antes de salvar. As coletas seguintes reaplicam o mapa salvo sem usar IA. Veja [Agregação de anúncios](Agregacao-de-anuncios).
 
 O tratamento de erros e a validação ainda não são uniformes entre todas as APIs; configurações e busca têm schemas Zod, enquanto outros fluxos precisam de revisão. Para a entrega acadêmica, demonstrar e validar os fluxos escolhidos com o parceiro e registrar os cenários de erro.
 
