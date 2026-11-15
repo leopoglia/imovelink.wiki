@@ -9,6 +9,7 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 | Página | Conteúdo |
 | --- | --- |
 | [Arquitetura e requisitos](Arquitetura-e-requisitos) | Escopo funcional (RF01–RF09), diagrama de componentes, modelo lógico e decisões |
+| [Diagramas C4](Diagramas-C4) | Arquitetura em três níveis: contexto, contêineres e componentes |
 | [User stories e fluxos](User-stories-e-fluxos) | Atores, 12 histórias com critérios de aceite e quatro fluxos de negócio de ponta a ponta |
 | [Autenticação e autorização](Autenticacao-e-autorizacao) | Senhas, sessões, papéis, rotas protegidas e primeiro acesso |
 | [Busca inteligente](Busca-inteligente) | Interpretação da consulta, integração com Google Gemini e modo local por regras |

@@ -2,6 +2,7 @@
 
 - [Início](Home)
 - [Arquitetura e requisitos](Arquitetura-e-requisitos)
+- [Diagramas C4](Diagramas-C4)
 - [User stories e fluxos](User-stories-e-fluxos)
 - [Autenticação e autorização](Autenticacao-e-autorizacao)
 - [Busca inteligente](Busca-inteligente)

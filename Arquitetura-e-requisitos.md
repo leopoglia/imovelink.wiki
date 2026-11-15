@@ -22,6 +22,8 @@ Kanban, gestão de etapas de Leads, assinatura e cobrança não fazem parte do c
 
 ## Componentes
 
+Os diagramas de contexto, contêineres e componentes no modelo C4 estão em [Diagramas C4](Diagramas-C4). O diagrama abaixo é a visão resumida.
+
 ```mermaid
 flowchart LR
     Usuario[Corretor ou gestor] --> Portal[Painel Next.js]
