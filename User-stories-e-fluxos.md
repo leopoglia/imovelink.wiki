@@ -70,7 +70,8 @@ Como visitante, quero ver os imóveis disponíveis de uma imobiliária em uma p�
 **US08 — Deixar um contato** (RF06)
 Como visitante, quero descrever o que procuro e deixar meu contato, para que um corretor me responda com opções.
 
-- Nome, WhatsApp e descrição são obrigatórios no formulário; e-mail é opcional.
+- Nome, WhatsApp e descrição são obrigatórios no formulário e validados de novo no servidor; e-mail é opcional.
+- Um dado recusado pelo servidor aparece como mensagem no formulário, sem registrar o contato.
 - O contato é gravado, vinculado a um corretor da imobiliária, e a página devolve até três imóveis compatíveis.
 - A pontuação do contato é heurística (orçamento, bairro, urgência), não um modelo treinado.
 
@@ -209,13 +210,13 @@ sequenceDiagram
 | --- | --- | --- |
 | Entrada | Formulário público com nome, WhatsApp, e-mail opcional e descrição | `vitrine-lead-capture.tsx` |
 | Autorização | Rota pública; o contato só pode ser dirigido a uma imobiliária existente | `api/leads/route.ts` |
-| Validação | Campos obrigatórios no formulário; no servidor, o identificador da imobiliária precisa ser um UUID de imobiliária com corretor cadastrado | `api/leads/route.ts` |
+| Validação | Campos obrigatórios no formulário e, no servidor, schema Zod: imobiliária em UUID, nome de 2 a 120 caracteres, telefone com ao menos 8 dígitos, e-mail válido quando informado, descrição de 3 a 1.500 caracteres e canal de origem conhecido. A etapa e o corretor são definidos pelo servidor | `api/leads/route.ts` |
 | Regra | Pontuação heurística por orçamento, bairro, compatibilidade e urgência | `lead-qualification.service.ts` |
 | Persistência | Contato gravado e vinculado ao corretor | `lead.repository.ts` |
 | Saída | 201 com o contato e até três imóveis compatíveis | resposta da API |
-| Erro | Imobiliária inválida ou sem responsável: 400 com a mensagem correspondente | `api/leads/route.ts` |
+| Erro | Campo inválido, imobiliária inexistente ou sem responsável: 400 com a mensagem do campo, exibida no formulário. Falha interna: 500 com mensagem genérica, sem detalhes do banco | `api/leads/route.ts`, `vitrine-lead-capture.tsx` |
 
-Limitação conhecida: nesta versão não há painel para o corretor acompanhar os contatos recebidos, e a validação de nome e descrição no servidor é menos rígida que a dos demais fluxos.
+Limitação conhecida: nesta versão não há painel para o corretor acompanhar os contatos recebidos.
 
 ### Fluxo 4 — Agregação de anúncios de outro site
 
