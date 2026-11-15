@@ -58,6 +58,8 @@ Os tipos estão em `src/types/domain.ts`. A migration `001_initial.sql` define a
 
 ## Fluxos principais
 
+As histórias de usuário e o passo a passo de cada fluxo, com diagramas de sequência e cenários de erro, estão em [User stories e fluxos](User-stories-e-fluxos).
+
 1. **Gestão de imóveis:** o corretor cadastra um imóvel; o serviço verifica a permissão, o repositório grava e uma entrada de auditoria é criada. Alterações de preço/status também registram estados anterior e novo. A página permite consultar esse histórico.
 2. **Busca:** uma descrição é enviada à API; a entrada é validada, a intenção é interpretada e o catálogo da imobiliária é filtrado. Os resultados permitem consultar detalhes e copiar as informações. O modo de interpretação é informado na tela.
 3. **Vitrine e contato:** o visitante descreve seu interesse e informa contato; a API registra o lead, aplica uma pontuação heurística e retorna imóveis do catálogo. Não há painel de acompanhamento desse contato nesta versão.

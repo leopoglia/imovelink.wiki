@@ -9,6 +9,7 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 | Página | Conteúdo |
 | --- | --- |
 | [Arquitetura e requisitos](Arquitetura-e-requisitos) | Escopo funcional (RF01–RF09), diagrama de componentes, modelo lógico e decisões |
+| [User stories e fluxos](User-stories-e-fluxos) | Atores, 12 histórias com critérios de aceite e quatro fluxos de negócio de ponta a ponta |
 | [Autenticação e autorização](Autenticacao-e-autorizacao) | Senhas, sessões, papéis, rotas protegidas e primeiro acesso |
 | [Busca inteligente](Busca-inteligente) | Interpretação da consulta, integração com Google Gemini e modo local por regras |
 | [Agregação de anúncios](Agregacao-de-anuncios) | Como o crawler descobre, coleta e exibe anúncios de outros sites |
@@ -22,7 +23,7 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 - **PostgreSQL** acessado por consultas parametrizadas, sem ORM
 - **Zod** para validação nas bordas, **TanStack Query** para consultas e mutações, **Zustand** para estado de interface
 - **Vitest** e **Testing Library** para os testes
-- **GitHub Actions** executando typecheck, testes e build
+- **GitHub Actions** executando typecheck, lint, testes com portão de cobertura, SonarCloud e build
 
 ## Como executar
 
