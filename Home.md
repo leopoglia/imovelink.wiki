@@ -13,6 +13,7 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 | [Busca inteligente](Busca-inteligente) | Interpretação da consulta, integração com Google Gemini e modo local por regras |
 | [Agregação de anúncios](Agregacao-de-anuncios) | Como o crawler descobre, coleta e exibe anúncios de outros sites |
 | [PostgreSQL](PostgreSQL) | Conexão, certificado TLS, migrations e importação de dados |
+| [Monitoramento](Monitoramento) | Métricas expostas, coleta pelo Prometheus e regras de alerta |
 
 ## Stack
 

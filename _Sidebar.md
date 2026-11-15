@@ -6,3 +6,4 @@
 - [Busca inteligente](Busca-inteligente)
 - [Agregação de anúncios](Agregacao-de-anuncios)
 - [PostgreSQL](PostgreSQL)
+- [Monitoramento](Monitoramento)
