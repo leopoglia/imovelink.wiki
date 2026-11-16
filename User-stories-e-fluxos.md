@@ -73,7 +73,9 @@ Como visitante, quero descrever o que procuro e deixar meu contato, para que um 
 - Nome, WhatsApp e descrição são obrigatórios no formulário e validados de novo no servidor; e-mail é opcional.
 - Um dado recusado pelo servidor aparece como mensagem no formulário, sem registrar o contato.
 - O contato é gravado, vinculado a um corretor da imobiliária, e a página devolve até três imóveis compatíveis.
-- A pontuação do contato é heurística (orçamento, bairro, urgência), não um modelo treinado.
+- Os critérios do pedido (tipo, bairro, orçamento, quartos) são extraídos pelo Google Gemini; sem a IA, por regras locais, e o contato é registrado do mesmo jeito.
+- A pontuação soma regras sobre esses critérios (orçamento, bairro, compatibilidade com o estoque, urgência); não é um modelo treinado.
+- Só o texto do pedido é enviado à IA; nome, e-mail e telefone não saem do sistema.
 
 ### Quadro de contatos
 
@@ -228,7 +230,7 @@ sequenceDiagram
 | Entrada | Formulário público com nome, WhatsApp, e-mail opcional e descrição | `vitrine-lead-capture.tsx` |
 | Autorização | Rota pública; o contato só pode ser dirigido a uma imobiliária existente | `api/leads/route.ts` |
 | Validação | Campos obrigatórios no formulário e, no servidor, schema Zod: imobiliária em UUID, nome de 2 a 120 caracteres, telefone com ao menos 8 dígitos, e-mail válido quando informado, descrição de 3 a 1.500 caracteres e canal de origem conhecido. A etapa e o corretor são definidos pelo servidor | `api/leads/route.ts` |
-| Regra | Pontuação heurística por orçamento, bairro, compatibilidade e urgência | `lead-qualification.service.ts` |
+| Regra | Critérios extraídos pela IA (prazo de 8 s) ou por regras locais; pontuação por orçamento, bairro, compatibilidade e urgência | `lead-qualification.service.ts`, `ai-search.service.ts` |
 | Persistência | Contato gravado e vinculado ao corretor | `lead.repository.ts` |
 | Saída | 201 com o contato e até três imóveis compatíveis | resposta da API |
 | Erro | Campo inválido, imobiliária inexistente ou sem responsável: 400 com a mensagem do campo, exibida no formulário. Falha interna: 500 com mensagem genérica, sem detalhes do banco | `api/leads/route.ts`, `vitrine-lead-capture.tsx` |
@@ -325,7 +327,7 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 | RF03 | US04 | 1 | `property-audit.test.ts` |
 | RF04 | US05, US06 | 2 | `ai-search.test.ts`, `ai-search-api.test.ts`, `gemini.test.ts` |
 | RF05 | US07 | 3 | `vitrine-page.test.ts`, `structured-data.test.ts` |
-| RF06 | US08 | 3 | `leads-api.test.ts`, `lead-qualification.test.ts` |
+| RF06 | US08 | 3 | `leads-api.test.ts`, `lead-qualification.test.ts`, `lead-qualification-ai.test.ts` |
 | RF10 | US13, US14 | 5 | `lead-service.test.ts`, `leads-board-api.test.ts`, `leads-board-page.test.ts` |
 | RF07 | US10 | — | `settings.test.ts`, `settings-page.test.ts` |
 | RF08 | US09 | — | `authentication.test.ts`, `login.test.ts`, `password.test.ts` |

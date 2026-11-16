@@ -40,7 +40,7 @@ A RFC do projeto ("Imovelink: Sistema Web para Gestão de Imóveis e Auxílio na
 | --- | --- |
 | Assinaturas recorrentes pela API do Asaas | Não implementado. É o principal item da proposta que ficou de fora: aparece na tabela comparativa (integração bancária) e no cronograma (Sprint 5). A cobrança das imobiliárias não altera os fluxos do corretor, que são o foco do trabalho, e foi deixada para depois da entrega acadêmica |
 | Armazenamento de arquivos em S3 | Não implementado. As fotos dos imóveis são referenciadas por endereço (URL); como o sistema não recebe envio de arquivos, não precisou de armazenamento próprio |
-| Qualificação de leads por modelo preditivo | Parcial. A pontuação do contato é calculada por regras (orçamento, bairro, compatibilidade com o estoque e urgência), não por um modelo treinado |
+| Qualificação de leads por modelo preditivo | Parcial. A IA (Google Gemini) extrai os critérios do pedido do contato; a pontuação é calculada por regras sobre esses critérios (orçamento, bairro, compatibilidade com o estoque e urgência). Não há um modelo treinado com histórico de vendas |
 
 ## Itens entregues além da proposta
 
