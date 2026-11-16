@@ -68,7 +68,7 @@ As histórias de usuário e o passo a passo de cada fluxo, com diagramas de sequ
 4. **Configurações:** o usuário consulta e atualiza seu perfil; gestores também atualizam dados da imobiliária. O estado da interface é sincronizado após a gravação.
 5. **Agregação:** o gestor informa a URL de uma listagem; o sistema confere o `robots.txt`, infere com IA como ler a página, comprova o resultado contra o próprio HTML e pede confirmação antes de salvar. As coletas seguintes reaplicam o mapa salvo sem usar IA. Veja [Agregação de anúncios](Agregacao-de-anuncios).
 
-O tratamento de erros e a validação ainda não são uniformes entre todas as APIs; configurações e busca têm schemas Zod, enquanto outros fluxos precisam de revisão. Para a entrega acadêmica, demonstrar e validar os fluxos escolhidos com o parceiro e registrar os cenários de erro.
+As entradas são validadas no servidor: imóveis, configurações, busca e o contato público da vitrine usam schemas Zod. Erros inesperados são respondidos com uma mensagem genérica, sem expor detalhes internos. Os cenários de erro de cada fluxo estão registrados em [User stories e fluxos](User-stories-e-fluxos).
 
 ## Busca e geografia
 
@@ -86,4 +86,4 @@ As páginas internas validam a sessão no layout do servidor. As APIs privadas u
 
 O banco local existente é preservado. A importação inicial copia seus registros para tabelas vazias em uma única transação. Campos antigos de planos ou assinaturas não são importados. Consulte [POSTGRESQL.md](PostgreSQL).
 
-O PostgreSQL remoto e as migrations de domínio e autenticação foram aplicados. Próximas etapas: revisar os fluxos públicos e validações restantes, adicionar observabilidade, análise de segurança e deploy automatizado. O workflow atual cobre instalação, typecheck, testes e build; não cobre deploy nem relatório de cobertura.
+O PostgreSQL remoto e as migrations de domínio e autenticação foram aplicados. O workflow do GitHub Actions executa typecheck, lint, testes com portão de cobertura, análise do SonarCloud e build; as métricas são expostas ao Prometheus (veja [Monitoramento](Monitoramento)). O deploy automatizado ainda não faz parte do workflow.
