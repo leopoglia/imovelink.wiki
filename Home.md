@@ -18,7 +18,7 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 | [Monitoramento](Monitoramento) | Métricas expostas, coleta pelo Prometheus e regras de alerta |
 | [Deploy](Deploy) | Publicação no Azure App Service pelo pipeline, configuração e como reproduzir |
 
-**Aplicação no ar:** <https://imovelink-dqdhcwgpatffc8fz.brazilsouth-01.azurewebsites.net>
+**Aplicação no ar:** <https://imovelink.site>
 
 ## Stack
 

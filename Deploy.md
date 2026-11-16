@@ -2,8 +2,8 @@
 
 O Imovelink é publicado no **Azure App Service** pelo próprio pipeline do GitHub Actions. Não há publicação manual: todo push na `main` que passa pelos portões de qualidade vai para produção.
 
-- **Endereço público:** <https://imovelink-dqdhcwgpatffc8fz.brazilsouth-01.azurewebsites.net>
-- **Vitrine de exemplo:** <https://imovelink-dqdhcwgpatffc8fz.brazilsouth-01.azurewebsites.net/vitrine/catolica-prime-imoveis>
+- **Endereço público:** <https://imovelink.site>
+- **Vitrine de exemplo:** <https://imovelink.site/vitrine/catolica-prime-imoveis>
 - **Workflow:** [`.github/workflows/ci.yml`](https://github.com/leopoglia/imovelink/blob/main/.github/workflows/ci.yml)
 - **Execuções:** [Actions](https://github.com/leopoglia/imovelink/actions)
 
@@ -41,6 +41,8 @@ flowchart LR
 | Runtime | Node.js 22 LTS |
 | Comando de inicialização | `node server.js` |
 | Banco de dados | PostgreSQL hospedado no Supabase, acessado por TLS |
+| Domínio | `imovelink.site`, registrado na Hostinger, com certificado HTTPS gerenciado pelo App Service |
+| Domínio padrão do Azure | `imovelink-dqdhcwgpatffc8fz.brazilsouth-01.azurewebsites.net` |
 
 ## Configuração do App Service
 
@@ -62,6 +64,20 @@ Em **Configurações → Configuração**:
 
 - **Configurações de pilha → Comando de inicialização:** `node server.js`
 - **Configurações gerais → Credenciais de Publicação da Autenticação Básica SCM:** ativado, para o perfil de publicação funcionar
+
+## Domínio próprio
+
+O domínio `imovelink.site` aponta para o App Service por registros criados no DNS da Hostinger:
+
+| Tipo | Nome | Valor |
+| --- | --- | --- |
+| A | `@` | `20.206.176.3` |
+| A | `@` | `191.235.228.40` |
+| TXT | `asuid` | ID de verificação de domínio do App Service |
+
+Os endereços IP e o ID de verificação aparecem em **Configurações → Domínios personalizados**. Depois que o DNS propaga, o domínio é adicionado nessa mesma tela com **Certificado Gerenciado do Serviço de Aplicativo**, que emite e renova o certificado HTTPS sem custo.
+
+`APP_ORIGIN` precisa ser exatamente o endereço usado pelos usuários (`https://imovelink.site`): as rotas que alteram dados recusam requisições de outra origem. Por isso o login só funciona pelo domínio próprio; o domínio padrão do Azure continua servindo as páginas, mas não aceita envio de formulários.
 
 ## Configuração do GitHub
 
