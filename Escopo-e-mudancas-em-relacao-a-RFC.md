@@ -18,7 +18,7 @@ A RFC do projeto ("Imovelink: Sistema Web para Gestão de Imóveis e Auxílio na
 - **Frontend em Next.js 15 (App Router), React 19 e TypeScript**, com Tailwind CSS, TanStack Query e Zustand.
 - **PostgreSQL** como banco relacional.
 - **Multi-tenant:** cada imobiliária enxerga apenas os próprios imóveis, contatos e usuários.
-- **Vitrine pública por imobiliária**, renderizada no servidor (SSR) e com microdados Schema.org.
+- **Vitrine pública por imobiliária (white-label)**, com identidade visual própria (cores, logotipo, contato), renderizada no servidor (SSR) e com microdados Schema.org. Cada vitrine tem seu endereço em `/vitrine/[slug]`, sob o domínio do Imovelink.
 - **Kanban de leads acoplado à busca:** o quadro de contatos usa a busca por descrição para sugerir imóveis a cada contato.
 - **Arquitetura em serviços e repositórios** (Service-Repository), documentada no [modelo C4](Diagramas-C4).
 - **Testes automatizados com portão de cobertura, CI/CD e deploy em nuvem** (veja [Deploy](Deploy)).
@@ -38,11 +38,9 @@ A RFC do projeto ("Imovelink: Sistema Web para Gestão de Imóveis e Auxílio na
 
 | Item | Situação |
 | --- | --- |
-| Assinaturas recorrentes pela API do Asaas | Não implementado. A monetização do SaaS ficou fora do escopo da entrega acadêmica: não altera os fluxos do corretor, que são o foco do trabalho |
-| Armazenamento de arquivos em S3 | Não implementado. As fotos dos imóveis são referenciadas por endereço (URL) |
-| Rastreamento omnichannel | Não implementado. O contato registra apenas o canal de origem |
+| Assinaturas recorrentes pela API do Asaas | Não implementado. É o principal item da proposta que ficou de fora: aparece na tabela comparativa (integração bancária) e no cronograma (Sprint 5). A cobrança das imobiliárias não altera os fluxos do corretor, que são o foco do trabalho, e foi deixada para depois da entrega acadêmica |
+| Armazenamento de arquivos em S3 | Não implementado. As fotos dos imóveis são referenciadas por endereço (URL); como o sistema não recebe envio de arquivos, não precisou de armazenamento próprio |
 | Qualificação de leads por modelo preditivo | Parcial. A pontuação do contato é calculada por regras (orçamento, bairro, compatibilidade com o estoque e urgência), não por um modelo treinado |
-| Domínios próprios por imobiliária (white-label) | Parcial. Cada imobiliária tem sua vitrine em `/vitrine/[slug]`, com identidade visual configurável, sob o domínio do Imovelink |
 
 ## Itens entregues além da proposta
 
