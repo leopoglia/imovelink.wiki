@@ -324,7 +324,7 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 | RF02 | US02, US03 | 1 | `rbac-and-audit.test.ts`, `property-audit.test.ts` |
 | RF03 | US04 | 1 | `property-audit.test.ts` |
 | RF04 | US05, US06 | 2 | `ai-search.test.ts`, `ai-search-api.test.ts`, `gemini.test.ts` |
-| RF05 | US07 | 3 | sem teste automatizado da página |
+| RF05 | US07 | 3 | `vitrine-page.test.ts`, `structured-data.test.ts` |
 | RF06 | US08 | 3 | `leads-api.test.ts`, `lead-qualification.test.ts` |
 | RF10 | US13, US14 | 5 | `lead-service.test.ts`, `leads-board-api.test.ts`, `leads-board-page.test.ts` |
 | RF07 | US10 | — | `settings.test.ts`, `settings-page.test.ts` |
