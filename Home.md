@@ -16,6 +16,9 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 | [Agregação de anúncios](Agregacao-de-anuncios) | Como o crawler descobre, coleta e exibe anúncios de outros sites |
 | [PostgreSQL](PostgreSQL) | Conexão, certificado TLS, migrations e importação de dados |
 | [Monitoramento](Monitoramento) | Métricas expostas, coleta pelo Prometheus e regras de alerta |
+| [Deploy](Deploy) | Publicação no Azure App Service pelo pipeline, configuração e como reproduzir |
+
+**Aplicação no ar:** <https://imovelink-dqdhcwgpatffc8fz.brazilsouth-01.azurewebsites.net>
 
 ## Stack
 
@@ -24,7 +27,7 @@ O frontend e o backend vivem no mesmo projeto: as páginas usam o App Router, as
 - **PostgreSQL** acessado por consultas parametrizadas, sem ORM
 - **Zod** para validação nas bordas, **TanStack Query** para consultas e mutações, **Zustand** para estado de interface
 - **Vitest** e **Testing Library** para os testes
-- **GitHub Actions** executando typecheck, lint, testes com portão de cobertura, SonarCloud e build
+- **GitHub Actions** executando typecheck, lint, testes com portão de cobertura, SonarCloud, build e deploy no Azure App Service
 
 ## Como executar
 

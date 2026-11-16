@@ -86,4 +86,4 @@ As páginas internas validam a sessão no layout do servidor. As APIs privadas u
 
 O banco local existente é preservado. A importação inicial copia seus registros para tabelas vazias em uma única transação. Campos antigos de planos ou assinaturas não são importados. Consulte [POSTGRESQL.md](PostgreSQL).
 
-O PostgreSQL remoto e as migrations de domínio e autenticação foram aplicados. O workflow do GitHub Actions executa typecheck, lint, testes com portão de cobertura, análise do SonarCloud e build; as métricas são expostas ao Prometheus (veja [Monitoramento](Monitoramento)). O deploy automatizado ainda não faz parte do workflow.
+O PostgreSQL remoto e as migrations de domínio e autenticação foram aplicados. O workflow do GitHub Actions executa typecheck, lint, testes com portão de cobertura, análise do SonarCloud e build; as métricas são expostas ao Prometheus (veja [Monitoramento](Monitoramento)). Todo push na `main` aprovado nesses portões é publicado no Azure App Service pelo mesmo workflow (veja [Deploy](Deploy)).
