@@ -139,7 +139,7 @@ flowchart TB
 | Páginas | Renderização no servidor; o layout do portal exige sessão | `src/app/(portal)/layout.tsx`, `src/app/vitrine/[slug]/page.tsx` |
 | Route Handlers | Entrada e saída HTTP, validação com Zod, tradução de erros | `src/app/api/**/route.ts` |
 | Autenticação e autorização | `requireSession`, senhas com scrypt, sessões revogáveis, permissões por papel | `src/server/services/auth.service.ts`, `src/lib/auth/rbac.ts` |
-| Serviços de domínio | Regras de imóveis e auditoria, busca, qualificação de contato, configurações | `property.service.ts`, `ai-search.service.ts`, `lead-qualification.service.ts`, `settings.service.ts` |
+| Serviços de domínio | Regras de imóveis e auditoria, busca, qualificação de contato, configurações | `property.service.ts`, `ai-search.service.ts`, `lead-qualification.service.ts`, `lead.service.ts`, `settings.service.ts` |
 | Agregação | Leitura respeitando `robots.txt`, mapa de extração comprovado, coleta determinística | `crawler.service.ts`, `crawler-fetch.ts`, `robots.ts`, `extraction-discovery.ts`, `listing-extraction.ts`, `pagination.ts` |
 | Cliente de IA | Transporte para o Google Gemini, com prazo e validação da resposta | `gemini.mjs`, `property-query-ai.ts` |
 | Repositórios | Único ponto de acesso ao banco; filtram sempre pela imobiliária | `src/server/repositories/*.repository.ts`, `src/server/database/postgres.ts` |

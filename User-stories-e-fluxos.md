@@ -75,6 +75,23 @@ Como visitante, quero descrever o que procuro e deixar meu contato, para que um 
 - O contato é gravado, vinculado a um corretor da imobiliária, e a página devolve até três imóveis compatíveis.
 - A pontuação do contato é heurística (orçamento, bairro, urgência), não um modelo treinado.
 
+### Quadro de contatos
+
+**US13 — Acompanhar os contatos por etapa** (RF10)
+Como corretor, quero ver os contatos recebidos organizados por etapa da negociação, para saber quem atender primeiro.
+
+- O quadro mostra uma coluna por etapa: Novo, Em contato, Visita agendada, Proposta, Fechado e Perdido.
+- Cada cartão traz nome, pontuação, telefone, o que a pessoa procura e a data de recebimento.
+- Só aparecem contatos da imobiliária do usuário logado.
+- Mover o cartão, pelo seletor de etapa ou arrastando, grava a nova etapa; se o servidor recusar, o cartão volta para onde estava.
+
+**US14 — Sugerir imóveis para um contato** (RF10)
+Como corretor, quero ver imóveis compatíveis com o que o contato escreveu, para responder com opções concretas.
+
+- O botão "Sugerir imóveis" usa a busca por descrição com o texto do próprio contato.
+- São exibidos até três imóveis disponíveis, com código, título, bairro e preço.
+- Sem imóvel compatível, o cartão informa isso em vez de ficar vazio.
+
 ### Conta e configurações
 
 **US09 — Entrar no sistema** (RF08)
@@ -216,7 +233,7 @@ sequenceDiagram
 | Saída | 201 com o contato e até três imóveis compatíveis | resposta da API |
 | Erro | Campo inválido, imobiliária inexistente ou sem responsável: 400 com a mensagem do campo, exibida no formulário. Falha interna: 500 com mensagem genérica, sem detalhes do banco | `api/leads/route.ts`, `vitrine-lead-capture.tsx` |
 
-Limitação conhecida: nesta versão não há painel para o corretor acompanhar os contatos recebidos.
+O contato gravado aparece no quadro de contatos, na etapa Novo; o acompanhamento está no Fluxo 5.
 
 ### Fluxo 4 — Agregação de anúncios de outro site
 
@@ -259,6 +276,46 @@ sequenceDiagram
 
 Detalhes em [Agregação de anúncios](Agregacao-de-anuncios).
 
+### Fluxo 5 — Acompanhamento de contatos no quadro
+
+Histórias: US13, US14.
+
+```mermaid
+sequenceDiagram
+    actor Corretor
+    participant Quadro as Página /contatos
+    participant API as /api/leads
+    participant Servico as lead.service
+    participant Banco as PostgreSQL
+    participant Busca as /api/search/ai
+
+    Corretor->>Quadro: abre o quadro
+    Quadro->>API: GET /api/leads
+    API->>Servico: listLeads (imobiliária da sessão)
+    Servico->>Banco: contatos da imobiliária
+    API-->>Quadro: contatos
+    Corretor->>Quadro: move o cartão para outra etapa
+    Quadro->>API: PATCH /api/leads/[id] com a etapa
+    API->>Servico: moveLead
+    Servico->>Banco: atualiza etapa (filtro por imobiliária)
+    API-->>Quadro: contato atualizado
+    Corretor->>Quadro: pede imóveis sugeridos
+    Quadro->>Busca: texto do contato
+    Busca-->>Quadro: até três imóveis disponíveis
+```
+
+| Etapa | O que acontece | Onde |
+| --- | --- | --- |
+| Entrada | Quadro com uma coluna por etapa; mudança pelo seletor do cartão ou por arrasto | `(portal)/contatos/page.tsx` |
+| Autorização | Sessão obrigatória e permissões `leads:view` e `leads:manage`; imobiliária e papel vêm da sessão | `api/leads/route.ts`, `api/leads/[id]/route.ts`, `rbac.ts` |
+| Validação | Identificador em UUID e etapa pertencente à lista de etapas (schema Zod) | `api/leads/[id]/route.ts`, `lib/lead-stages.ts` |
+| Regra | O serviço confere a permissão; qualquer transição de etapa é permitida | `lead.service.ts` |
+| Persistência | Listagem e atualização filtradas pela imobiliária na própria consulta | `lead.repository.ts` |
+| Saída | O cartão muda de coluna na hora e é confirmado pela resposta do servidor | página do quadro |
+| Erro | Sem sessão: 401. Outra origem ou sem permissão: 403. Etapa inválida: 400. Contato inexistente ou de outra imobiliária: 404. Falha interna: 500 com mensagem genérica. Em qualquer recusa o cartão volta à etapa anterior | `api/leads/[id]/route.ts`, página do quadro |
+
+Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona em telas de toque; nesses aparelhos a etapa é alterada pelo seletor do cartão.
+
 ## Rastreabilidade
 
 | Requisito | Histórias | Fluxo | Testes principais |
@@ -269,6 +326,7 @@ Detalhes em [Agregação de anúncios](Agregacao-de-anuncios).
 | RF04 | US05, US06 | 2 | `ai-search.test.ts`, `ai-search-api.test.ts`, `gemini.test.ts` |
 | RF05 | US07 | 3 | sem teste automatizado da página |
 | RF06 | US08 | 3 | `leads-api.test.ts`, `lead-qualification.test.ts` |
+| RF10 | US13, US14 | 5 | `lead-service.test.ts`, `leads-board-api.test.ts`, `leads-board-page.test.ts` |
 | RF07 | US10 | — | `settings.test.ts`, `settings-page.test.ts` |
 | RF08 | US09 | — | `authentication.test.ts`, `login.test.ts`, `password.test.ts` |
 | RF09 | US11, US12 | 4 | `crawler-api.test.ts`, `listing-extraction.test.ts`, `robots.test.ts`, `external-search.test.ts` |

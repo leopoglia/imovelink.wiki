@@ -10,3 +10,4 @@
 - [PostgreSQL](PostgreSQL)
 - [Monitoramento](Monitoramento)
 - [Deploy](Deploy)
+- [Escopo e mudanças em relação à RFC](Escopo-e-mudancas-em-relacao-a-RFC)
