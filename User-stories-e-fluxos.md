@@ -25,6 +25,7 @@ Como corretor, quero cadastrar um imóvel com preço, endereço e característic
 - Título, valor de venda, bairro, rua e descrição são obrigatórios. O formulário aponta o que falta antes de enviar; no servidor, dados inválidos são recusados com "Confira os dados do imóvel.", e a mensagem aparece no formulário.
 - O valor de venda é digitado com máscara em reais (450.000). O bairro aceita qualquer nome, com sugestões dos bairros conhecidos e dos já usados na carteira.
 - A foto é informada por link, com prévia; sem foto, o imóvel recebe uma imagem padrão do tipo.
+- A listagem tem um painel de filtros: busca por título, código, rua ou bairro; origem (carteira ou outros sites); tipo; status; bairro; mínimo de quartos; faixa de valor. Anúncios de outros sites não têm tipo nem status, então esses dois filtros mostram só a carteira. O filtro roda no navegador sobre os dados carregados.
 - O cadastro gera uma entrada de auditoria `CREATED` na mesma transação.
 
 **US02 — Editar imóvel** (RF02)
@@ -339,7 +340,7 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 
 | Requisito | Histórias | Fluxo | Testes principais |
 | --- | --- | --- | --- |
-| RF01 | US01 | 1 | `rbac-and-audit.test.ts`, `api-authorization.test.ts` |
+| RF01 | US01 | 1 | `rbac-and-audit.test.ts`, `api-authorization.test.ts`, `property-filters.test.ts` |
 | RF02 | US02, US03 | 1 | `rbac-and-audit.test.ts`, `property-audit.test.ts`, `property-form-dialog.test.ts`, `imoveis-page.test.ts` |
 | RF03 | US04 | 1 | `property-audit.test.ts` |
 | RF04 | US05, US06 | 2 | `ai-search.test.ts`, `ai-search-api.test.ts`, `gemini.test.ts` |
