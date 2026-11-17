@@ -22,7 +22,7 @@ Cada história tem critérios de aceite verificáveis na aplicação ou nos test
 Como corretor, quero cadastrar um imóvel com preço, endereço e características, para que ele entre no portfólio da minha imobiliária.
 
 - O imóvel recebe um código sequencial da imobiliária e aparece na listagem.
-- Título, valor de venda, bairro, rua e descrição são obrigatórios. O formulário aponta o que falta antes de enviar; no servidor, dados inválidos são recusados com "Confira os dados do imóvel.", e a mensagem aparece no formulário.
+- Título, valor de venda, bairro e descrição são obrigatórios; rua e número são opcionais. O formulário aponta o que falta antes de enviar; no servidor, dados inválidos são recusados com "Confira os dados do imóvel.", e a mensagem aparece no formulário.
 - O valor de venda é digitado com máscara em reais (450.000). O bairro aceita qualquer nome, com sugestões dos bairros conhecidos e dos já usados na carteira.
 - A foto é informada por link, com prévia; sem foto, o imóvel recebe uma imagem padrão do tipo.
 - O botão Filtros abre um modal compacto com: busca por título, código, rua ou bairro; origem (carteira ou outros sites); tipo; status; bairro; mínimo de quartos; faixa de valor. Anúncios de outros sites não têm tipo nem status, então esses dois filtros mostram só a carteira. O botão do rodapé mostra quantos imóveis atendem aos filtros e fecha o modal; os filtros continuam valendo. O filtro roda no navegador sobre os dados carregados.
@@ -132,7 +132,7 @@ Como corretor, quero ver os anúncios externos com selo de origem e link para o 
 - Só dados factuais são guardados (preço, bairro, quartos, área, endereço do anúncio); descrição e fotos ficam no site de origem.
 - Sites que respondem 403 ou 429 têm a recusa respeitada e a tela explica o motivo.
 - Anúncios abaixo de R$ 35 mil não são exibidos nem usados na busca: nos sites coletados, esses valores são de aluguel. Anúncios sem preço continuam visíveis.
-- O botão "Trazer para a carteira" abre o cadastro de imóvel com os dados factuais do anúncio (título, valor, bairro, quartos, vagas e área). Foto e descrição não são copiadas; o corretor usa as suas. Salvo, o imóvel passa a ser da carteira e aparece na vitrine.
+- O botão "Trazer para a carteira" abre o cadastro de imóvel com título, valor, bairro, quartos, vagas e área do anúncio, o tipo deduzido pelo título, a foto (pelo endereço da imagem no site de origem, sem copiar o arquivo) e uma descrição escrita a partir desses dados. A descrição do anúncio original não é copiada. Salvo, o imóvel passa a ser da carteira e aparece na vitrine.
 
 ## Fluxos de negócio completos
 
