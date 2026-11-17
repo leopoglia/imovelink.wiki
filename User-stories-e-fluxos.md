@@ -25,7 +25,7 @@ Como corretor, quero cadastrar um imóvel com preço, endereço e característic
 - Título, valor de venda, bairro, rua e descrição são obrigatórios. O formulário aponta o que falta antes de enviar; no servidor, dados inválidos são recusados com "Confira os dados do imóvel.", e a mensagem aparece no formulário.
 - O valor de venda é digitado com máscara em reais (450.000). O bairro aceita qualquer nome, com sugestões dos bairros conhecidos e dos já usados na carteira.
 - A foto é informada por link, com prévia; sem foto, o imóvel recebe uma imagem padrão do tipo.
-- A listagem tem um painel de filtros: busca por título, código, rua ou bairro; origem (carteira ou outros sites); tipo; status; bairro; mínimo de quartos; faixa de valor. Anúncios de outros sites não têm tipo nem status, então esses dois filtros mostram só a carteira. O filtro roda no navegador sobre os dados carregados.
+- O botão Filtros abre um modal compacto com: busca por título, código, rua ou bairro; origem (carteira ou outros sites); tipo; status; bairro; mínimo de quartos; faixa de valor. Anúncios de outros sites não têm tipo nem status, então esses dois filtros mostram só a carteira. O botão do rodapé mostra quantos imóveis atendem aos filtros e fecha o modal; os filtros continuam valendo. O filtro roda no navegador sobre os dados carregados.
 - O cadastro gera uma entrada de auditoria `CREATED` na mesma transação.
 
 **US02 — Editar imóvel** (RF02)
