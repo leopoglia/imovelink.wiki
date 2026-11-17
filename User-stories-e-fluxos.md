@@ -85,7 +85,9 @@ Como corretor, quero ver os contatos recebidos organizados por etapa da negocia�
 - O quadro mostra uma coluna por etapa: Novo, Em contato, Visita agendada, Proposta, Fechado e Perdido.
 - Cada cartão traz nome, pontuação, telefone, o que a pessoa procura e a data de recebimento.
 - Só aparecem contatos da imobiliária do usuário logado.
-- Mover o cartão, pelo seletor de etapa ou arrastando, grava a nova etapa; se o servidor recusar, o cartão volta para onde estava.
+- Arrastar o cartão para outra coluna grava a nova etapa; se o servidor recusar, o cartão volta para onde estava.
+- O botão "Editar" abre um diálogo para alterar nome, telefone, e-mail, o que a pessoa procura e a etapa. Quando o texto do pedido muda, a pontuação e o perfil são recalculados.
+- No mesmo diálogo, o gestor pode excluir o contato, com confirmação em dois cliques. O corretor não vê essa opção. A exclusão é definitiva.
 
 **US14 — Sugerir imóveis para um contato** (RF10)
 Como corretor, quero ver imóveis compatíveis com o que o contato escreveu, para responder com opções concretas.
@@ -93,6 +95,7 @@ Como corretor, quero ver imóveis compatíveis com o que o contato escreveu, par
 - O botão "Sugerir imóveis" usa a busca por descrição com o texto do próprio contato.
 - São exibidos até três imóveis disponíveis, com código, título, bairro e preço.
 - Sem imóvel compatível, o cartão informa isso em vez de ficar vazio.
+- Contatos em Fechado ou Perdido não mostram o botão nem as sugestões.
 
 ### Conta e configurações
 
@@ -298,9 +301,18 @@ sequenceDiagram
     API-->>Quadro: contatos
     Corretor->>Quadro: move o cartão para outra etapa
     Quadro->>API: PATCH /api/leads/[id] com a etapa
-    API->>Servico: moveLead
+    API->>Servico: updateLead
     Servico->>Banco: atualiza etapa (filtro por imobiliária)
     API-->>Quadro: contato atualizado
+    Corretor->>Quadro: edita o contato no diálogo
+    Quadro->>API: PATCH /api/leads/[id] só com os campos alterados
+    API->>Servico: updateLead (recalcula a pontuação se o pedido mudou)
+    Servico->>Banco: atualiza o contato (filtro por imobiliária)
+    API-->>Quadro: contato atualizado
+    Corretor->>Quadro: exclui o contato (só gestor)
+    Quadro->>API: DELETE /api/leads/[id]
+    API->>Servico: deleteLead
+    Servico->>Banco: remove o contato (filtro por imobiliária)
     Corretor->>Quadro: pede imóveis sugeridos
     Quadro->>Busca: texto do contato
     Busca-->>Quadro: até três imóveis disponíveis
@@ -308,15 +320,15 @@ sequenceDiagram
 
 | Etapa | O que acontece | Onde |
 | --- | --- | --- |
-| Entrada | Quadro com uma coluna por etapa; mudança pelo seletor do cartão ou por arrasto | `(portal)/contatos/page.tsx` |
-| Autorização | Sessão obrigatória e permissões `leads:view` e `leads:manage`; imobiliária e papel vêm da sessão | `api/leads/route.ts`, `api/leads/[id]/route.ts`, `rbac.ts` |
-| Validação | Identificador em UUID e etapa pertencente à lista de etapas (schema Zod) | `api/leads/[id]/route.ts`, `lib/lead-stages.ts` |
-| Regra | O serviço confere a permissão; qualquer transição de etapa é permitida | `lead.service.ts` |
-| Persistência | Listagem e atualização filtradas pela imobiliária na própria consulta | `lead.repository.ts` |
-| Saída | O cartão muda de coluna na hora e é confirmado pela resposta do servidor | página do quadro |
-| Erro | Sem sessão: 401. Outra origem ou sem permissão: 403. Etapa inválida: 400. Contato inexistente ou de outra imobiliária: 404. Falha interna: 500 com mensagem genérica. Em qualquer recusa o cartão volta à etapa anterior | `api/leads/[id]/route.ts`, página do quadro |
+| Entrada | Quadro com uma coluna por etapa; mudança de etapa por arrasto ou pelo diálogo "Editar", que também altera nome, telefone, e-mail e pedido | `(portal)/contatos/page.tsx` |
+| Autorização | Sessão obrigatória; `leads:view` para listar, `leads:manage` para alterar e `leads:delete` (só gestor e administrador) para excluir; imobiliária e papel vêm da sessão | `api/leads/route.ts`, `api/leads/[id]/route.ts`, `rbac.ts` |
+| Validação | Identificador em UUID; schema Zod com todos os campos opcionais e ao menos um presente: nome de 2 a 120 caracteres, telefone com ao menos 8 dígitos, e-mail válido ou vazio, pedido de 3 a 1.500 caracteres e etapa da lista de etapas | `api/leads/[id]/route.ts`, `lib/lead-stages.ts` |
+| Regra | O serviço confere a permissão; qualquer transição de etapa é permitida; mudança no pedido recalcula pontuação e perfil; só campos de uma lista fixa podem ser gravados | `lead.service.ts`, `lead.repository.ts` |
+| Persistência | Listagem, atualização e exclusão filtradas pela imobiliária na própria consulta | `lead.repository.ts` |
+| Saída | O cartão muda de coluna na hora e é confirmado pela resposta do servidor; o diálogo envia só os campos alterados; "Sugerir imóveis" não aparece em Fechado e Perdido | página do quadro |
+| Erro | Sem sessão: 401. Outra origem ou sem permissão: 403. Dados inválidos ou nada a alterar: 400. Contato inexistente ou de outra imobiliária: 404. Falha interna: 500 com mensagem genérica. Em recusa ao arrastar, o cartão volta à etapa anterior; no diálogo, a mensagem aparece e os dados digitados ficam | `api/leads/[id]/route.ts`, página do quadro |
 
-Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona em telas de toque; nesses aparelhos a etapa é alterada pelo seletor do cartão.
+Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona em telas de toque; nesses aparelhos a etapa é alterada pelo diálogo "Editar". A exclusão é definitiva e não fica no registro de auditoria.
 
 ## Rastreabilidade
 

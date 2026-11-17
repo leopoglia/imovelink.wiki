@@ -15,7 +15,7 @@ Este documento descreve o código em uso. O escopo formal da RFC do portfólio d
 | RF07 | Atualizar perfil e dados da imobiliária    | `/configuracoes` e `/api/settings`                                           |
 | RF08 | Entrar e retornar a acessos recentes       | `/login` e `/api/auth`, com senha e sessões revogáveis no PostgreSQL          |
 | RF09 | Agregar anúncios de outros sites           | Página `/crawler` e `/api/crawler`; descoberta assistida por IA, coleta determinística e exibição junto aos imóveis próprios |
-| RF10 | Acompanhar contatos em um quadro por etapa | Página `/contatos` e `/api/leads`; mudança de etapa e sugestão de imóveis pela busca |
+| RF10 | Acompanhar contatos em um quadro por etapa | Página `/contatos` e `/api/leads`; mudança de etapa por arrasto, edição e exclusão do contato e sugestão de imóveis pela busca |
 
 O RF09 indexa apenas dados factuais e o endereço do anúncio na origem: nada de conteúdo é copiado, e os anúncios externos ficam em tabelas separadas das do portfólio próprio. Detalhes em [Agregação de anúncios](Agregacao-de-anuncios).
 
@@ -67,7 +67,7 @@ As histórias de usuário e o passo a passo de cada fluxo, com diagramas de sequ
 2. **Busca:** uma descrição é enviada à API; a entrada é validada, a intenção é interpretada e o catálogo da imobiliária é filtrado. Os resultados permitem consultar detalhes e copiar as informações. O modo de interpretação é informado na tela.
 3. **Vitrine e contato:** o visitante descreve seu interesse e informa contato; a API registra o lead, extrai os critérios do pedido (com IA quando disponível, por regras locais caso contrário), aplica uma pontuação por regras e retorna imóveis do catálogo. O contato entra no quadro de contatos, na etapa Novo.
 4. **Configurações:** o usuário consulta e atualiza seu perfil; gestores também atualizam dados da imobiliária. O estado da interface é sincronizado após a gravação.
-5. **Quadro de contatos:** o corretor vê os contatos da imobiliária em colunas por etapa, move cada um conforme a negociação avança e pede à busca imóveis compatíveis com o que o contato escreveu.
+5. **Quadro de contatos:** o corretor vê os contatos da imobiliária em colunas por etapa, move cada um conforme a negociação avança, corrige os dados do contato e pede à busca imóveis compatíveis com o que o contato escreveu. Só o gestor exclui contatos.
 6. **Agregação:** o gestor informa a URL de uma listagem; o sistema confere o `robots.txt`, infere com IA como ler a página, comprova o resultado contra o próprio HTML e pede confirmação antes de salvar. As coletas seguintes reaplicam o mapa salvo sem usar IA. Veja [Agregação de anúncios](Agregacao-de-anuncios).
 
 As entradas são validadas no servidor: imóveis, configurações, busca e o contato público da vitrine usam schemas Zod. Erros inesperados são respondidos com uma mensagem genérica, sem expor detalhes internos. Os cenários de erro de cada fluxo estão registrados em [User stories e fluxos](User-stories-e-fluxos).
