@@ -86,7 +86,7 @@ Como corretor, quero ver os contatos recebidos organizados por etapa da negocia�
 - Cada cartão traz nome, pontuação, telefone, o que a pessoa procura e a data de recebimento.
 - Só aparecem contatos da imobiliária do usuário logado.
 - Arrastar o cartão para outra coluna grava a nova etapa; se o servidor recusar, o cartão volta para onde estava.
-- O botão "Editar" abre um diálogo para alterar nome, telefone, e-mail, o que a pessoa procura e a etapa. Quando o texto do pedido muda, a pontuação e o perfil são recalculados.
+- Clicar no cartão (fora do telefone e dos botões) abre um diálogo de edição; pelo teclado, o nome do contato é o botão que abre esse diálogo. Nele dá para alterar nome, telefone, e-mail, o que a pessoa procura e a etapa. Quando o texto do pedido muda, a pontuação e o perfil são recalculados.
 - No mesmo diálogo, o gestor pode excluir o contato, com confirmação em dois cliques. O corretor não vê essa opção. A exclusão é definitiva.
 
 **US14 — Sugerir imóveis para um contato** (RF10)
@@ -320,7 +320,7 @@ sequenceDiagram
 
 | Etapa | O que acontece | Onde |
 | --- | --- | --- |
-| Entrada | Quadro com uma coluna por etapa; mudança de etapa por arrasto ou pelo diálogo "Editar", que também altera nome, telefone, e-mail e pedido | `(portal)/contatos/page.tsx` |
+| Entrada | Quadro com uma coluna por etapa; mudança de etapa por arrasto ou pelo diálogo de edição, aberto com um clique no cartão, que também altera nome, telefone, e-mail e pedido | `(portal)/contatos/page.tsx` |
 | Autorização | Sessão obrigatória; `leads:view` para listar, `leads:manage` para alterar e `leads:delete` (só gestor e administrador) para excluir; imobiliária e papel vêm da sessão | `api/leads/route.ts`, `api/leads/[id]/route.ts`, `rbac.ts` |
 | Validação | Identificador em UUID; schema Zod com todos os campos opcionais e ao menos um presente: nome de 2 a 120 caracteres, telefone com ao menos 8 dígitos, e-mail válido ou vazio, pedido de 3 a 1.500 caracteres e etapa da lista de etapas | `api/leads/[id]/route.ts`, `lib/lead-stages.ts` |
 | Regra | O serviço confere a permissão; qualquer transição de etapa é permitida; mudança no pedido recalcula pontuação e perfil; só campos de uma lista fixa podem ser gravados | `lead.service.ts`, `lead.repository.ts` |
@@ -328,7 +328,7 @@ sequenceDiagram
 | Saída | O cartão muda de coluna na hora e é confirmado pela resposta do servidor; o diálogo envia só os campos alterados; "Sugerir imóveis" não aparece em Fechado e Perdido | página do quadro |
 | Erro | Sem sessão: 401. Outra origem ou sem permissão: 403. Dados inválidos ou nada a alterar: 400. Contato inexistente ou de outra imobiliária: 404. Falha interna: 500 com mensagem genérica. Em recusa ao arrastar, o cartão volta à etapa anterior; no diálogo, a mensagem aparece e os dados digitados ficam | `api/leads/[id]/route.ts`, página do quadro |
 
-Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona em telas de toque; nesses aparelhos a etapa é alterada pelo diálogo "Editar". A exclusão é definitiva e não fica no registro de auditoria.
+Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona em telas de toque; nesses aparelhos a etapa é alterada pelo diálogo de edição, que abre com um toque no cartão. A exclusão é definitiva e não fica no registro de auditoria.
 
 ## Rastreabilidade
 
