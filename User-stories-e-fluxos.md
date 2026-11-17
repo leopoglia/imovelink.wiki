@@ -22,13 +22,16 @@ Cada história tem critérios de aceite verificáveis na aplicação ou nos test
 Como corretor, quero cadastrar um imóvel com preço, endereço e características, para que ele entre no portfólio da minha imobiliária.
 
 - O imóvel recebe um código sequencial da imobiliária e aparece na listagem.
-- Título e descrição com menos de 3 caracteres, preço negativo ou endereço vazio são recusados com "Confira os dados do imóvel."
+- Título, valor de venda, bairro, rua e descrição são obrigatórios. O formulário aponta o que falta antes de enviar; no servidor, dados inválidos são recusados com "Confira os dados do imóvel.", e a mensagem aparece no formulário.
+- O valor de venda é digitado com máscara em reais (450.000). O bairro aceita qualquer nome, com sugestões dos bairros conhecidos e dos já usados na carteira.
+- A foto é informada por link, com prévia; sem foto, o imóvel recebe uma imagem padrão do tipo.
 - O cadastro gera uma entrada de auditoria `CREATED` na mesma transação.
 
-**US02 — Alterar preço e status** (RF02)
-Como corretor, quero alterar o preço ou o status de um imóvel, para manter o portfólio fiel à negociação.
+**US02 — Editar imóvel** (RF02)
+Como corretor, quero alterar os dados, o preço ou o status de um imóvel, para manter o portfólio fiel à negociação.
 
-- Só os campos enviados são alterados; um campo desconhecido faz a requisição ser recusada.
+- Clicar no card do imóvel abre o formulário de cadastro já preenchido; pelo teclado, o título do card abre o mesmo formulário. O status muda pelo seletor do próprio card.
+- O formulário envia só os campos alterados; um campo desconhecido faz a requisição ser recusada.
 - A alteração de preço registra `PRICE_UPDATED` e a de status registra `STATUS_CHANGED`, com os valores anterior e novo.
 - Um imóvel de outra imobiliária responde como não encontrado.
 
@@ -127,6 +130,8 @@ Como corretor, quero ver os anúncios externos com selo de origem e link para o 
 - A coleta é disparada pelo gestor e reaplica o mapa salvo, sem usar IA; o corretor consulta o resultado.
 - Só dados factuais são guardados (preço, bairro, quartos, área, endereço do anúncio); descrição e fotos ficam no site de origem.
 - Sites que respondem 403 ou 429 têm a recusa respeitada e a tela explica o motivo.
+- Anúncios abaixo de R$ 35 mil não são exibidos nem usados na busca: nos sites coletados, esses valores são de aluguel. Anúncios sem preço continuam visíveis.
+- O botão "Trazer para a carteira" abre o cadastro de imóvel com os dados factuais do anúncio (título, valor, bairro, quartos, vagas e área). Foto e descrição não são copiadas; o corretor usa as suas. Salvo, o imóvel passa a ser da carteira e aparece na vitrine.
 
 ## Fluxos de negócio completos
 
@@ -157,7 +162,7 @@ sequenceDiagram
 
 | Etapa | O que acontece | Onde está |
 | --- | --- | --- |
-| Entrada | Formulário de imóvel na página do portal | `src/app/(portal)/imoveis/page.tsx` |
+| Entrada | Formulário de imóvel (cadastro, edição e importação de anúncio externo), aberto pela página do portal | `components/property-form-dialog.tsx`, `src/app/(portal)/imoveis/page.tsx` |
 | Autorização | Sessão validada; papel precisa de `properties:create` | `requireSession` em `auth.service.ts` |
 | Validação | Schema Zod com limites de tamanho, valores e formato | `property-input.ts` |
 | Regra | Código sequencial, coordenadas pelo bairro, imagem padrão | `property.service.ts` |
@@ -335,7 +340,7 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 | Requisito | Histórias | Fluxo | Testes principais |
 | --- | --- | --- | --- |
 | RF01 | US01 | 1 | `rbac-and-audit.test.ts`, `api-authorization.test.ts` |
-| RF02 | US02, US03 | 1 | `rbac-and-audit.test.ts`, `property-audit.test.ts` |
+| RF02 | US02, US03 | 1 | `rbac-and-audit.test.ts`, `property-audit.test.ts`, `property-form-dialog.test.ts`, `imoveis-page.test.ts` |
 | RF03 | US04 | 1 | `property-audit.test.ts` |
 | RF04 | US05, US06 | 2 | `ai-search.test.ts`, `ai-search-api.test.ts`, `gemini.test.ts` |
 | RF05 | US07 | 3 | `vitrine-page.test.ts`, `structured-data.test.ts` |
@@ -343,4 +348,4 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 | RF10 | US13, US14 | 5 | `lead-service.test.ts`, `leads-board-api.test.ts`, `leads-board-page.test.ts` |
 | RF07 | US10 | — | `settings.test.ts`, `settings-page.test.ts` |
 | RF08 | US09 | — | `authentication.test.ts`, `login.test.ts`, `password.test.ts` |
-| RF09 | US11, US12 | 4 | `crawler-api.test.ts`, `listing-extraction.test.ts`, `robots.test.ts`, `external-search.test.ts` |
+| RF09 | US11, US12 | 4 | `crawler-api.test.ts`, `listing-extraction.test.ts`, `robots.test.ts`, `external-search.test.ts`, `external-listings-sale.test.ts` |

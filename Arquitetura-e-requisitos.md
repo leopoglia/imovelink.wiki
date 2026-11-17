@@ -7,14 +7,14 @@ Este documento descreve o código em uso. O escopo formal da RFC do portfólio d
 | ID   | Funcionalidade                             | Implementação                                                                |
 | ---- | ------------------------------------------ | ---------------------------------------------------------------------------- |
 | RF01 | Cadastrar e listar imóveis por imobiliária | Página `/imoveis`, API de imóveis e repositório                              |
-| RF02 | Alterar preço e status                     | API de atualização; exclusão restrita por papel no serviço                   |
+| RF02 | Editar imóvel, preço e status              | Formulário aberto pelo card e API de atualização; exclusão restrita por papel no serviço |
 | RF03 | Consultar histórico de alterações          | Auditoria com responsável, data e valores anteriores/novos                   |
 | RF04 | Buscar imóveis por descrição               | Interpretação via Google Gemini ou regras locais; filtros e ordenação no catálogo |
 | RF05 | Publicar uma vitrine por imobiliária       | Rota `/vitrine/[slug]`, renderizada no servidor                              |
 | RF06 | Receber um contato pela vitrine            | `POST /api/leads`, persistência do contato e sugestão de imóveis             |
 | RF07 | Atualizar perfil e dados da imobiliária    | `/configuracoes` e `/api/settings`                                           |
 | RF08 | Entrar e retornar a acessos recentes       | `/login` e `/api/auth`, com senha e sessões revogáveis no PostgreSQL          |
-| RF09 | Agregar anúncios de outros sites           | Página `/crawler` e `/api/crawler`; descoberta assistida por IA, coleta determinística e exibição junto aos imóveis próprios |
+| RF09 | Agregar anúncios de outros sites           | Página `/crawler` e `/api/crawler`; descoberta assistida por IA, coleta determinística, exibição junto aos imóveis próprios (sem os valores de aluguel, abaixo de R$ 35 mil) e opção de trazer o anúncio para a carteira |
 | RF10 | Acompanhar contatos em um quadro por etapa | Página `/contatos` e `/api/leads`; mudança de etapa por arrasto, edição e exclusão do contato e sugestão de imóveis pela busca |
 
 O RF09 indexa apenas dados factuais e o endereço do anúncio na origem: nada de conteúdo é copiado, e os anúncios externos ficam em tabelas separadas das do portfólio próprio. Detalhes em [Agregação de anúncios](Agregacao-de-anuncios).
