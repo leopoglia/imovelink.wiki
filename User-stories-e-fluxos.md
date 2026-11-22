@@ -147,7 +147,9 @@ Como corretor, quero ver os anúncios externos com selo de origem e link para o 
 - Só dados factuais são guardados (preço, bairro, quartos, área, endereço do anúncio); descrição e fotos ficam no site de origem.
 - Sites que respondem 403 ou 429 têm a recusa respeitada e a tela explica o motivo.
 - Anúncios abaixo de R$ 35 mil não são exibidos nem usados na busca: nos sites coletados, esses valores são de aluguel. Anúncios sem preço continuam visíveis.
-- O botão "Trazer para a carteira" abre o cadastro de imóvel com título, valor, bairro, quartos, vagas e área do anúncio, o tipo deduzido pelo título, a foto (pelo endereço da imagem no site de origem, sem copiar o arquivo) e uma descrição escrita a partir desses dados. A descrição do anúncio original não é copiada. Salvo, o imóvel passa a ser da carteira e aparece na vitrine.
+- O botão "Trazer para a carteira" abre o cadastro de imóvel com título, valor, bairro, quartos, vagas e área do anúncio, o tipo deduzido pelo título, a foto (pelo endereço da imagem no site de origem, sem copiar o arquivo) e uma descrição escrita a partir desses dados. A descrição do anúncio original não é copiada. Salvo, o imóvel passa a ser da carteira, guarda o endereço do anúncio de origem e aparece na vitrine; o anúncio deixa de aparecer entre os externos.
+- Quando uma coleta que leu a listagem inteira não encontra mais um anúncio, ele sai da lista de externos. Se esse anúncio deu origem a um imóvel da carteira ainda disponível ou reservado, o card mostra "Saiu do site de origem. Confira se foi vendido." com o link do anúncio; o status continua sendo decisão do corretor.
+- Coleta interrompida (teto de páginas ou falha numa página) não marca nenhum anúncio como saído.
 
 ## Fluxos de negócio completos
 
@@ -364,4 +366,4 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 | RF10 | US13, US14 | 5 | `lead-service.test.ts`, `leads-board-api.test.ts`, `leads-board-page.test.ts` |
 | RF07 | US10 | — | `settings.test.ts`, `settings-page.test.ts` |
 | RF08 | US09 | — | `authentication.test.ts`, `login.test.ts`, `password.test.ts` |
-| RF09 | US11, US12 | 4 | `crawler-api.test.ts`, `listing-extraction.test.ts`, `robots.test.ts`, `external-search.test.ts`, `external-listings-sale.test.ts` |
+| RF09 | US11, US12 | 4 | `crawler-api.test.ts`, `listing-extraction.test.ts`, `robots.test.ts`, `external-search.test.ts`, `external-listings-sale.test.ts`, `pagination.test.ts`, `external-source-repository.test.ts`, `listing-left-origin.test.ts` |

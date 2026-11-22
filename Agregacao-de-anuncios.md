@@ -47,6 +47,14 @@ Listagens continuam em outras páginas, e cada site usa um formato. O sistema te
 
 A coleta percorre até um teto configurável por fonte, parando antes se uma página não trouxer nada novo, e respeita o `Crawl-delay` declarado no `robots.txt`.
 
+## Anúncio que saiu da origem
+
+Quando a coleta lê a listagem até o fim, os anúncios da fonte que não apareceram são marcados com `removed_at` em vez de apagados. Eles somem da lista de outros sites e da busca; se voltarem a aparecer numa coleta, a marca sai.
+
+A leitura só conta como completa quando a listagem acabou antes do teto: uma página repetida, sem anúncios novos ou inexistente (404). Se o teto de páginas acabar antes, ou se uma página falhar por tempo, rede ou bloqueio, nada é marcado, porque o anúncio ausente pode só não ter sido lido. A tela do crawler informa, depois de "Coletar", quantos anúncios saíram ou que a conferência não foi feita.
+
+O imóvel trazido para a carteira guarda o endereço do anúncio em `properties.source_listing_url`. Se esse anúncio sair da origem, o card do imóvel em Imóveis mostra "Saiu do site de origem. Confira se foi vendido.", com o link do anúncio, enquanto o imóvel estiver disponível ou reservado. O status não muda sozinho: um anúncio pode sair por ter sido pausado ou por mudança no site. O anúncio que já virou imóvel da carteira também não aparece de novo como externo.
+
 ## Venda e locação
 
 Um aluguel tem valor mensal. Sem distinguir a finalidade, R$ 2.500 por mês competiria com imóveis à venda numa busca por "até 300 mil". Por isso cada fonte declara se é venda ou locação — sugerido automaticamente pela URL e confirmado pelo gestor — e a busca respeita esse critério.
@@ -72,6 +80,6 @@ A vitrine pública **não** exibe anúncios de terceiros.
 
 `imovelink.external_sources` guarda a fonte: nome, URL da listagem, mapa de extração em JSONB, logo, finalidade, template de paginação, teto de páginas, estado e o resultado da última coleta.
 
-`imovelink.external_listings` guarda cada anúncio indexado, com chave única `(tenant_id, url)` — a URL identifica o imóvel, então duas fontes que encontrem o mesmo anúncio atualizam a mesma linha em vez de duplicá-la. `first_seen_at` e `last_seen_at` permitem saber há quanto tempo um imóvel está anunciado.
+`imovelink.external_listings` guarda cada anúncio indexado, com chave única `(tenant_id, url)` — a URL identifica o imóvel, então duas fontes que encontrem o mesmo anúncio atualizam a mesma linha em vez de duplicá-la. `first_seen_at` e `last_seen_at` permitem saber há quanto tempo um imóvel está anunciado, e `removed_at` marca o anúncio que saiu da origem.
 
-Migrations: `005` cria as tabelas, `006` acrescenta paginação, `007` troca a chave para `(tenant_id, url)` deduplicando o que já existia, `008` acrescenta a foto, `009` o logo da fonte e `010` a finalidade.
+Migrations: `005` cria as tabelas, `006` acrescenta paginação, `007` troca a chave para `(tenant_id, url)` deduplicando o que já existia, `008` acrescenta a foto, `009` o logo da fonte, `010` a finalidade e `011` a marca de anúncio que saiu da origem e o vínculo do imóvel com o anúncio de onde veio. A `011` liga os imóveis trazidos antes dela pela foto, quando exatamente um anúncio tem aquela foto.
