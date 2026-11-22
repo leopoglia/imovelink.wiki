@@ -77,8 +77,8 @@ Como visitante, quero ver os imóveis disponíveis de uma imobiliária em uma p�
 **US15 — Editar a vitrine** (RF05)
 Como gestor, quero editar o que aparece na vitrine da minha imobiliária, para apresentá-la do meu jeito e escolher os imóveis divulgados.
 
-- A tela `/minha-vitrine` mostra o link público, com "Copiar link" e "Abrir vitrine".
-- O gestor edita título, subtítulo, texto "Sobre a imobiliária", foto de capa (por link), sigla e cor principal, com uma prévia que muda enquanto digita.
+- A tela `/minha-vitrine` (item "Vitrine" do menu) tem, ao lado do título, os botões "Copiar link", que copia o endereço público completo, e "Abrir vitrine", que abre a página em outra aba.
+- O gestor edita título, subtítulo, texto "Sobre a imobiliária", foto de capa (por link), sigla e cor principal. Para ver o resultado, salva e abre a vitrine.
 - A lista de imóveis disponíveis e reservados tem uma caixa por imóvel para mostrar ou esconder na vitrine. Vendidos e inativos não aparecem nem na lista.
 - Esconder e mostrar de novo o mesmo imóvel não conta como alteração pendente.
 - O corretor vê a tela, mas só quem tem `whitelabel:configure` salva; no servidor, outro papel recebe 403.
