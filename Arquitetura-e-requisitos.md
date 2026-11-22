@@ -10,7 +10,7 @@ Este documento descreve o código em uso. O escopo formal da RFC do portfólio d
 | RF02 | Editar imóvel, preço e status              | Formulário aberto pelo card e API de atualização; exclusão restrita por papel no serviço |
 | RF03 | Consultar histórico de alterações          | Auditoria com responsável, data e valores anteriores/novos                   |
 | RF04 | Buscar imóveis por descrição               | Interpretação via Google Gemini ou regras locais; filtros e ordenação no catálogo |
-| RF05 | Publicar uma vitrine por imobiliária       | Rota `/vitrine/[slug]`, renderizada no servidor                              |
+| RF05 | Publicar uma vitrine por imobiliária       | Rota pública `/vitrine/[slug]`, renderizada no servidor; conteúdo e imóveis exibidos editados pelo gestor em `/minha-vitrine` (seção `vitrine` de `/api/settings`) |
 | RF06 | Receber um contato pela vitrine            | `POST /api/leads`, persistência do contato e sugestão de imóveis             |
 | RF07 | Atualizar perfil e dados da imobiliária    | `/configuracoes` e `/api/settings`                                           |
 | RF08 | Entrar e retornar a acessos recentes       | `/login` e `/api/auth`, com senha e sessões revogáveis no PostgreSQL          |

@@ -68,13 +68,28 @@ Como corretor, quero que a busca funcione mesmo quando o serviço de IA está fo
 **US07 — Ver a vitrine da imobiliária** (RF05)
 Como visitante, quero ver os imóveis disponíveis de uma imobiliária em uma página pública, para conhecer as opções sem criar conta.
 
-- A página `/vitrine/[slug]` é renderizada no servidor e não exige login.
+- A página `/vitrine/[slug]` é renderizada no servidor e não exige login, nem tem atalho para o painel.
+- Mostra só imóveis disponíveis ou reservados que o gestor não escondeu, com foto, preço, quartos, banheiros, vagas e área.
+- O visitante filtra por bairro e ordena por mais recentes, menor ou maior preço.
+- A capa usa o título, o subtítulo, a foto e a cor definidos pela imobiliária; sem foto, usa a cor. O texto sobre a capa fica claro ou escuro conforme a cor escolhida.
 - Um endereço de imobiliária inexistente não expõe dados de outra.
+
+**US15 — Editar a vitrine** (RF05)
+Como gestor, quero editar o que aparece na vitrine da minha imobiliária, para apresentá-la do meu jeito e escolher os imóveis divulgados.
+
+- A tela `/minha-vitrine` mostra o link público, com "Copiar link" e "Abrir vitrine".
+- O gestor edita título, subtítulo, texto "Sobre a imobiliária", foto de capa (por link), sigla e cor principal, com uma prévia que muda enquanto digita.
+- A lista de imóveis disponíveis e reservados tem uma caixa por imóvel para mostrar ou esconder na vitrine. Vendidos e inativos não aparecem nem na lista.
+- Esconder e mostrar de novo o mesmo imóvel não conta como alteração pendente.
+- O corretor vê a tela, mas só quem tem `whitelabel:configure` salva; no servidor, outro papel recebe 403.
+- O servidor recusa cor fora do formato `#RRGGBB`, link de capa que não comece com `http://` ou `https://` e sigla com mais de 3 letras. O conteúdo fica no `branding` da imobiliária, sem tabela nova.
 
 **US08 — Deixar um contato** (RF06)
 Como visitante, quero descrever o que procuro e deixar meu contato, para que um corretor me responda com opções.
 
-- Nome, WhatsApp e descrição são obrigatórios no formulário e validados de novo no servidor; e-mail é opcional.
+- Nome, telefone e descrição são obrigatórios no formulário e validados de novo no servidor; e-mail é opcional.
+- O botão "Tenho interesse" de um imóvel leva ao formulário já preenchido com o código e o título dele. A vitrine não manda o visitante para o WhatsApp: o pedido vira contato no quadro.
+- Depois do envio, o visitante vê uma confirmação e os imóveis compatíveis; a pontuação do contato não aparece para ele.
 - Um dado recusado pelo servidor aparece como mensagem no formulário, sem registrar o contato.
 - O contato é gravado, vinculado a um corretor da imobiliária, e a página devolve até três imóveis compatíveis.
 - Os critérios do pedido (tipo, bairro, orçamento, quartos) são extraídos pelo Google Gemini; sem a IA, por regras locais, e o contato é registrado do mesmo jeito.
@@ -224,7 +239,7 @@ sequenceDiagram
     participant Banco as PostgreSQL
     Visitante->>Vitrine: abre a página da imobiliária
     Vitrine->>Banco: imóveis disponíveis (renderização no servidor)
-    Visitante->>Vitrine: envia nome, WhatsApp e o que procura
+    Visitante->>Vitrine: envia nome, telefone e o que procura
     Vitrine->>API: contato e descrição
     API->>Banco: confere a imobiliária e busca um corretor responsável
     API->>Servico: createAndQualifyLead
@@ -236,7 +251,7 @@ sequenceDiagram
 
 | Etapa | O que acontece | Onde está |
 | --- | --- | --- |
-| Entrada | Formulário público com nome, WhatsApp, e-mail opcional e descrição | `vitrine-lead-capture.tsx` |
+| Entrada | Formulário público com nome, telefone, e-mail opcional e descrição; "Tenho interesse" preenche a descrição com o imóvel escolhido | `vitrine-lead-capture.tsx`, `vitrine-imoveis.tsx` |
 | Autorização | Rota pública; o contato só pode ser dirigido a uma imobiliária existente | `api/leads/route.ts` |
 | Validação | Campos obrigatórios no formulário e, no servidor, schema Zod: imobiliária em UUID, nome de 2 a 120 caracteres, telefone com ao menos 8 dígitos, e-mail válido quando informado, descrição de 3 a 1.500 caracteres e canal de origem conhecido. A etapa e o corretor são definidos pelo servidor | `api/leads/route.ts` |
 | Regra | Critérios extraídos pela IA (prazo de 8 s) ou por regras locais; pontuação por orçamento, bairro, compatibilidade e urgência | `lead-qualification.service.ts`, `ai-search.service.ts` |
@@ -344,7 +359,7 @@ Limitação conhecida: o arrasto usa a API nativa do navegador e não funciona e
 | RF02 | US02, US03 | 1 | `rbac-and-audit.test.ts`, `property-audit.test.ts`, `property-form-dialog.test.ts`, `imoveis-page.test.ts` |
 | RF03 | US04 | 1 | `property-audit.test.ts` |
 | RF04 | US05, US06 | 2 | `ai-search.test.ts`, `ai-search-api.test.ts`, `gemini.test.ts` |
-| RF05 | US07 | 3 | `vitrine-page.test.ts`, `structured-data.test.ts` |
+| RF05 | US07, US15 | 3 | `vitrine-page.test.ts`, `structured-data.test.ts`, `vitrine-lib.test.ts`, `vitrine-settings.test.ts`, `minha-vitrine-page.test.ts` |
 | RF06 | US08 | 3 | `leads-api.test.ts`, `lead-qualification.test.ts`, `lead-qualification-ai.test.ts` |
 | RF10 | US13, US14 | 5 | `lead-service.test.ts`, `leads-board-api.test.ts`, `leads-board-page.test.ts` |
 | RF07 | US10 | — | `settings.test.ts`, `settings-page.test.ts` |
