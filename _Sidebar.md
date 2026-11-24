@@ -7,6 +7,7 @@
 - [Autenticação e autorização](Autenticacao-e-autorizacao)
 - [Busca inteligente](Busca-inteligente)
 - [Agregação de anúncios](Agregacao-de-anuncios)
+- [Roteiro da demonstração](Roteiro-da-demonstracao)
 - [PostgreSQL](PostgreSQL)
 - [Monitoramento](Monitoramento)
 - [Deploy](Deploy)
