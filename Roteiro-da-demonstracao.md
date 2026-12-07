@@ -4,7 +4,7 @@ Passos para mostrar a agregação de anúncios e o aviso de anúncio que saiu da
 
 ## 1. Coleta em produção
 
-1. Entrar em <https://imovelink.site> com uma conta de gestor e abrir **Crawler**.
+1. Entrar em <https://imovelink.site> com uma conta de gestor e abrir **Anúncios do mercado**.
 2. Em **Nova fonte**, colar a listagem de venda de uma imobiliária, por exemplo `https://imobiliariaurbana.com.br/comprar`, e clicar em **Analisar**. O sistema confere o `robots.txt`, a IA propõe como ler a página e o mapa só é aceito se extrair anúncios do próprio HTML. A tela mostra a amostra e o padrão de paginação encontrado (`?page={n}`).
 3. Escolher a finalidade **Venda**, o teto de páginas e **Salvar fonte**.
 4. Clicar em **Coletar** (ou **Atualizar**, numa fonte já coletada). A coleta não usa IA: reaplica o mapa salvo, página por página. Ao fim aparece o resumo, por exemplo "341 anúncios coletados. Nenhum anúncio saiu do site.".

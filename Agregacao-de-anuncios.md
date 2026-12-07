@@ -2,6 +2,8 @@
 
 O Imovelink não indexa apenas o portfólio da imobiliária: ele agrega anúncios publicados por outros sites e os apresenta junto aos próprios, sempre identificados. Esta página descreve como isso funciona e por que foi construído assim.
 
+Na tela, a funcionalidade se chama **Anúncios do mercado**. "Crawler" é o nome técnico da parte que lê os sites, e continua no código (`crawler.service.ts`, permissão `crawler:manage`, rota `/crawler`).
+
 ## Princípio: indexar e apontar, não copiar
 
 Guardamos apenas **dados factuais** — preço, bairro, cidade, quartos, vagas, área — mais o **endereço do anúncio na origem** e o **endereço da foto**. Nenhum arquivo é copiado: a imagem continua sendo servida pelo site que publicou, e o clique leva o usuário para lá.
@@ -51,7 +53,7 @@ A coleta percorre até um teto configurável por fonte, parando antes se uma pá
 
 Quando a coleta lê a listagem até o fim, os anúncios da fonte que não apareceram são marcados com `removed_at` em vez de apagados. Eles somem da lista de outros sites e da busca; se voltarem a aparecer numa coleta, a marca sai.
 
-A leitura só conta como completa quando a listagem acabou antes do teto: uma página repetida, sem anúncios novos ou inexistente (404). Se o teto de páginas acabar antes, ou se uma página falhar por tempo, rede ou bloqueio, nada é marcado, porque o anúncio ausente pode só não ter sido lido. Fonte sem padrão de paginação também nunca conta como completa: uma página única pode ser uma seleção, como a página inicial de um site com imóveis em destaque, e um imóvel que só saiu dos destaques seria acusado sem ter saído do site. A tela do crawler informa, depois de "Coletar", quantos anúncios saíram ou que a conferência não foi feita.
+A leitura só conta como completa quando a listagem acabou antes do teto: uma página repetida, sem anúncios novos ou inexistente (404). Se o teto de páginas acabar antes, ou se uma página falhar por tempo, rede ou bloqueio, nada é marcado, porque o anúncio ausente pode só não ter sido lido. Fonte sem padrão de paginação também nunca conta como completa: uma página única pode ser uma seleção, como a página inicial de um site com imóveis em destaque, e um imóvel que só saiu dos destaques seria acusado sem ter saído do site. A tela Anúncios do mercado informa, depois de "Coletar", quantos anúncios saíram ou que a conferência não foi feita.
 
 O imóvel trazido para a carteira guarda o endereço do anúncio em `properties.source_listing_url`. Se esse anúncio sair da origem, o card do imóvel em Imóveis mostra "Saiu do site de origem. Confira se foi vendido.", com o link do anúncio, enquanto o imóvel estiver disponível ou reservado. O status não muda sozinho: um anúncio pode sair por ter sido pausado ou por mudança no site. O anúncio que já virou imóvel da carteira também não aparece de novo como externo.
 
@@ -69,7 +71,7 @@ Um aluguel tem valor mensal. Sem distinguir a finalidade, R$ 2.500 por mês comp
 
 | Tela | O que mostra |
 | --- | --- |
-| `/crawler` | Cadastro de fontes, amostra para conferência e coleta. Restrito a gestor e super administrador pela permissão `crawler:manage` |
+| `/crawler` | Tela "Anúncios do mercado": cadastro de fontes, amostra para conferência e coleta. Restrito a gestor e super administrador pela permissão `crawler:manage` |
 | `/imoveis` | Anúncios externos no mesmo grid dos próprios, com borda tracejada, selo da origem e link de volta |
 | `/busca-ia` | Resultados externos misturados aos próprios, ordenados por relevância |
 | `/` | Contagem de anúncios indexados |

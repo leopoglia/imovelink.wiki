@@ -14,7 +14,7 @@ Este documento descreve o código em uso. O escopo formal da RFC do portfólio d
 | RF06 | Receber um contato pela vitrine            | `POST /api/leads`, persistência do contato e sugestão de imóveis             |
 | RF07 | Atualizar perfil e dados da imobiliária    | `/configuracoes` e `/api/settings`                                           |
 | RF08 | Entrar e retornar a acessos recentes       | `/login` e `/api/auth`, com senha e sessões revogáveis no PostgreSQL          |
-| RF09 | Agregar anúncios de outros sites           | Página `/crawler` e `/api/crawler`; descoberta assistida por IA, coleta determinística, exibição junto aos imóveis próprios (sem os valores de aluguel, abaixo de R$ 35 mil) opção de trazer o anúncio para a carteira e aviso quando o anúncio de origem sai do site |
+| RF09 | Agregar anúncios de outros sites           | Tela "Anúncios do mercado" (`/crawler`) e `/api/crawler`; descoberta assistida por IA, coleta determinística, exibição junto aos imóveis próprios (sem os valores de aluguel, abaixo de R$ 35 mil) opção de trazer o anúncio para a carteira e aviso quando o anúncio de origem sai do site |
 | RF10 | Acompanhar contatos em um quadro por etapa | Página `/contatos` e `/api/leads`; mudança de etapa por arrasto, edição e exclusão do contato e sugestão de imóveis pela busca |
 
 O RF09 indexa apenas dados factuais e o endereço do anúncio na origem: nada de conteúdo é copiado, e os anúncios externos ficam em tabelas separadas das do portfólio próprio. Detalhes em [Agregação de anúncios](Agregacao-de-anuncios).
